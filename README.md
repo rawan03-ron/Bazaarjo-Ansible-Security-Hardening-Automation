@@ -23,10 +23,10 @@ Prior to automation, the build server exhibited multiple high-severity misconfig
 * **Privilege Escalation (`SUID` & `Sudo NOPASSWD`):** Custom binary `/usr/local/bin/hello` carried both the `SUID` bit and world-writable permissions (`-rwsrwxrwx`), while `/etc/sudoers.d/090-bazaarjo-weak` granted `%developers ALL=(ALL) NOPASSWD:ALL`.
 
 <p align="center">
-  <img src="images/01-pre-state-tmp-umask.jpg" alt="Pre-State Audit of /tmp Permissions and UMASK" width="850" />
+  <img src="images/01-pre-state-tmp-umask.png" alt="Pre-State Audit of /tmp Permissions and UMASK" width="850" />
 </p>
 <p align="center">
-  <img src="images/02-pre-state-sudo-suid.jpg" alt="Pre-State Audit of Sudoers NOPASSWD and SUID Binary" width="850" />
+  <img src="images/02-pre-state-sudo-suid.png" alt="Pre-State Audit of Sudoers NOPASSWD and SUID Binary" width="850" />
 </p>
 ---
 
@@ -36,7 +36,7 @@ Prior to automation, the build server exhibited multiple high-severity misconfig
 Executed `ansible-playbook hardening_final.yml` locally on the build server (`PLAY RECAP: ok=7, failed=0, unreachable=0`), confirming clean enforcement across all seven CIS control domains and idempotent behavior on subsequent runs.
 
 <p align="center">
-  <img src="images/03-ansible-playbook-execution.jpg" alt="Ansible Playbook Execution and Play Recap" width="850" />
+  <img src="images/03-ansible-playbook-execution.png" alt="Ansible Playbook Execution and Play Recap" width="850" />
 </p>
 
 ### 3.2 Patch & Configuration Verification Matrix
@@ -52,7 +52,7 @@ Executed `ansible-playbook hardening_final.yml` locally on the build server (`PL
 | **SUID & Sudo Hygiene** | `CIS 5.3.4` / `6.1.10` | `ls -l /usr/local/bin/hello` | `-rwxr-xr-x` (`0755`); weak `sudoers` removed | **PASS** |
 
 <p align="center">
-  <img src="images/04-post-state-tmp-umask.jpg" alt="Post-State Verification of Sticky Bit and UMASK 027" width="850" />
+  <img src="images/04-post-state-tmp-umask.png" alt="Post-State Verification of Sticky Bit and UMASK 027" width="850" />
 </p>
 <p align="center">
   <img src="images/05-post-state-suid-sudo-removed.png" alt="Post-State Verification of SUID Removal and Sudo Cleanup" width="850" />
